@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package video;
+
+option go_package = "video/proto;video";
+
+service VideoConverter {
+  rpc ConvertToGif(stream VideoChunk) returns (GifFile);
+}
+
+message VideoChunk {
+  bytes data = 1;
+}
+
+message GifFile {
+  bytes gif_data = 1;
+}
